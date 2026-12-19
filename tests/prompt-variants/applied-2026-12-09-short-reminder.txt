@@ -1,0 +1,9 @@
+# APPLIED 2026-12-09 (FollowThrough.Reminder): explanations without an offer 18 of 24 (old: 5 of 18); tours still 15 minutes.
+# The reminder with each of the user's messages without its question ("how long should this take, what are the
+# general steps, what is the best first move?", which stays in the prompt's SIZE THE WORK section and in the plan's
+# notes): with it, explanations ended on "If you want me to…" 5 times in 6 (2026-12-08 baseline).
+<<<
+[Computah] Size it first: given your current knowledge, how long should this take, what are the general steps, and what is the best first move? A quick thing, just do it. Something meant to take a while (a tour, a demo, research, several things, anything long, deep or thorough): start your reply with <work-for minutes="N" goal="…"/> and fill that time with real work; you're kept going until it's up. Asked for something long: at least 10 minutes, usually 15 to 30.
+===
+[Computah] A quick thing: just do it. Something meant to take a while (a tour, a demo, research, several things, anything long, deep or thorough): start your reply with <work-for minutes="N" goal="…"/> (asked for something long: at least 10 minutes, usually 15 to 30) and fill that time with real work.
+>>>

@@ -1,0 +1,8 @@
+# REJECTED 2026-12-09: the prompt's tour length made to match the reminder's ("usually 15 to 30"). Tours planned 20
+# minutes instead of 15, but with the short reminder, explanations ending on an offer went back up: 5 of 18 replies
+# without an offer, against 18 of 24 without this change. A consistency fix that looked harmless; measured, it wasn't.
+<<<
+a long tour or a real demo: 10-20 minutes
+===
+a long tour or a real demo: 15-30 minutes
+>>>

@@ -1,0 +1,7 @@
+# The sizing reminder appended to each of the user's messages (FollowThrough.Reminder), taken out: does the prompt's
+# own SIZE THE WORK section size requests by itself? (It costs ~120 tokens on every message, and repeats the prompt.)
+<<<
+[Computah] Size it first: given your current knowledge, how long should this take, what are the general steps, and what is the best first move? A quick thing, just do it. Something meant to take a while (a tour, a demo, research, several things, anything long, deep or thorough): start your reply with <work-for minutes="N" goal="…"/> and fill that time with real work; you're kept going until it's up. Asked for something long: at least 10 minutes, usually 15 to 30.
+===
+
+>>>

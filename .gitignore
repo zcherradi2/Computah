@@ -1,0 +1,21 @@
+screenshots
+tests/**/bin/
+tests/**/obj/
+bin/Debug/
+obj/Debug/
+dist/
+
+# local, never in the repo: the app log, personal settings (Telegram ids…), build outputs
+assist.log
+*.log
+settings.json
+*.unreadable
+app/
+bin/
+obj/
+recordings/
+
+# test output, local agent worktrees, scratch beta folders
+TestResults/
+.claude/
+distbeta*/

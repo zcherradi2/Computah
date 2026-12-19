@@ -1,0 +1,10 @@
+# The note after each step on the screen ends on "or tell the user you're done": an off-ramp offered after every
+# step, which tool work never hears. In the built-in agent's conversations (Dec 2026) it asked to finish what it was
+# told ("claim all", "do it", "nav") and ended finished tasks on offers.
+# PENDING 2026-12-15: on Sonnet both wordings pass (current 29/30, this 30/30, the after-* scenarios): Sonnet doesn't
+# stop short here. Those conversations ran on DeepSeek (the built-in agent), which the evals can't run yet: measure there.
+<<<
+Continue with the next step, or tell the user you're done.
+===
+If what the user asked isn't finished, carry on with the next steps (all of it, without asking). Stop only when it's done (say so in a line, no offers) or for what only they can give (a password, a payment, a choice between real alternatives).
+>>>

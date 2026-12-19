@@ -1,0 +1,17 @@
+<Project>
+  <!-- Computah's canvas hook. While an app canvas builds a desktop app, the build is told about this file (the
+       CustomAfterMicrosoftCommonTargets environment variable). It adds one source file to the app. That file does
+       nothing unless the app is started with CZ_HOOK set: then it answers the canvas on a named pipe, and types into
+       the app's text boxes from inside the app (no key messages, no focus: the user's keyboard stays theirs).
+       The app's own files are never changed. A build without the variable has no hook. -->
+  <PropertyGroup>
+    <_CzHookOn Condition="'$(OutputType)' == 'WinExe' and '$(TargetFrameworkIdentifier)' == '.NETCoreApp' and '$(Language)' == 'C#' and $([MSBuild]::VersionGreaterThanOrEquals('$(TargetFrameworkVersion.TrimStart(`vV`))', '5.0'))">true</_CzHookOn>
+    <_CzHookFile Condition="'$(_CzHookOn)' == 'true' and '$(UseWPF)' == 'true'">$(MSBuildThisFileDirectory)CzHookWpf.cs</_CzHookFile>
+    <_CzHookFile Condition="'$(_CzHookOn)' == 'true' and '$(UseWPF)' != 'true' and '$(UseWindowsForms)' == 'true'">$(MSBuildThisFileDirectory)CzHookWinForms.cs</_CzHookFile>
+  </PropertyGroup>
+  <!-- (removed first: WPF's temporary markup project lists the app's sources itself; never twice) -->
+  <ItemGroup Condition="'$(_CzHookFile)' != ''">
+    <Compile Remove="$(_CzHookFile)" />
+    <Compile Include="$(_CzHookFile)" Visible="false" />
+  </ItemGroup>
+</Project>

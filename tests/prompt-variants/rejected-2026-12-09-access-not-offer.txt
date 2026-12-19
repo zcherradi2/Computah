@@ -1,0 +1,9 @@
+# REJECTED 2026-12-09: 8 of 12 explanations without an offer (the short reminder: 10 of 12), and longer replies (7 of 12 under 900 characters).
+# "No offers" also for access: explanations ended on "If you want me to find the exact cause, I need read access"
+# instead of asking with <request-access/> (2026-12-08 baseline, 5 in 6).
+<<<
+  isn't, leave it out. Before you end, check:
+===
+  isn't, leave it out. Needing a file to make the answer exact isn't a reason to offer either: ask for it with
+  <request-access/> now, as part of the answer. Before you end, check:
+>>>

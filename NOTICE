@@ -1,0 +1,17 @@
+Computah
+Copyright 2026 The Computah authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It ships, or downloads on first use, the following third-party components under their own licenses:
+
+- Sculta 0.4.6 (tools/sculta/sculta.exe): GNU GPL v3 or later. A separate program that Computah starts; it is not
+  linked into Computah. Its license and source are in tools/sculta/ (LICENSE, SOURCE.md).
+- Silero VAD v5 (tools/voice/silero_vad.onnx): MIT. tools/voice/SILERO_LICENSE.
+- Smart Turn v3.2 (tools/voice/smart-turn-v3.2-cpu.onnx): BSD 2-Clause. tools/voice/SMART_TURN_LICENSE.
+- Kokoro-82M voices and model (tools/voice/kokoro/, model downloaded on first use): Apache 2.0; packaged by
+  KokoroSharp, MIT (tools/voice/kokoro/KOKOROSHARP_LICENSE).
+- Whisper speech models (downloaded on first use from the whisper.cpp project): MIT.
+- NuGet packages (restored at build time): Anthropic SDK (MIT), AvalonEdit (MIT), Concentus and Concentus.Oggfile
+  (BSD), KokoroSharp (MIT), Microsoft.Data.Sqlite (MIT), Microsoft.ML.OnnxRuntime (MIT), NAudio (MIT),
+  Whisper.net (MIT), Microsoft.Web.WebView2 (Microsoft's WebView2 license, redistributable).

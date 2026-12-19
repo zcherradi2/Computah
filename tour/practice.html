@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Computah practice page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#15161b; --card:#1f2027; --line:#2c2e38; --fg:#ececee; --muted:#9a9ca8; --accent:#5ce1ff; --ok:#5fe3a1; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 36px 28px 60px; }
+  h1 { font-size: 30px; margin: 0 0 6px; letter-spacing: -0.3px; }
+  h1 span { color: var(--accent); }
+  .lead { color: var(--muted); margin: 0 0 28px; font-size: 16px; }
+  kbd { background:#2a2c36; border:1px solid #3a3d4a; border-bottom-width:2px; border-radius:6px; padding:1px 7px; font:600 13px "Segoe UI",sans-serif; color:var(--fg); }
+  .steps { display:grid; gap:18px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px 22px; display:grid; grid-template-columns: 44px 1fr; gap: 4px 16px; }
+  .step.done { border-color: rgba(95,227,161,.55); }
+  .num { grid-row: span 3; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; font-weight:700; font-size:18px; background:rgba(92,225,255,.12); color:var(--accent); border:1px solid rgba(92,225,255,.4); }
+  .step.done .num { background:rgba(95,227,161,.15); color:var(--ok); border-color:rgba(95,227,161,.5); }
+  .step h2 { margin:0; font-size:19px; }
+  .how { margin:2px 0 0; color:var(--muted); }
+  .say { color: var(--fg); font-style: italic; }
+  .status { margin-top:10px; font-size:14px; color:var(--muted); }
+  .step.done .status { color: var(--ok); font-weight:600; }
+  .work { grid-column: 2; margin-top: 14px; }
+  table { border-collapse: collapse; width:100%; max-width:560px; background:#181920; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  th.n, td.n { text-align:right; font-variant-numeric: tabular-nums; }
+  tr.total td { border-bottom:none; font-weight:700; }
+  input { background:#121318; color:var(--fg); border:1px solid #3a3d4a; border-radius:8px; padding:7px 10px; font:inherit; width: 100%; }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  #total { width: 110px; text-align:right; font-weight:700; }
+  .form { display:grid; grid-template-columns: 140px 1fr; gap:10px 14px; max-width:560px; align-items:center; }
+  .form label { color: var(--muted); }
+  button.saw { margin-top:10px; background:transparent; color:var(--accent); border:1px solid rgba(92,225,255,.5); border-radius:8px; padding:6px 12px; font:inherit; cursor:pointer; }
+  button.saw:hover { background:rgba(92,225,255,.1); }
+  h3 { margin: 40px 0 12px; font-size: 20px; }
+  .more { display:grid; grid-template-columns: repeat(auto-fill, minmax(280px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  .card b { display:block; margin-bottom:4px; font-size:16px; }
+  .card p { margin:0; color:var(--muted); font-size:14px; }
+  .note { margin-top: 30px; color: var(--muted); font-size: 13.5px; }
+  .finale { display:none; margin-top:22px; padding:16px 20px; border-radius:14px; background:rgba(95,227,161,.1); border:1px solid rgba(95,227,161,.45); }
+  .finale.show { display:block; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Welcome to <span>Computah</span></h1>
+  <p class="lead">This page is for practising: nothing here is real, so let Computah try things. Keep the page in front and press <kbd>Alt</kbd>+<kbd>A</kbd> for each step. Computah sees what you see.</p>
+
+  <div class="steps">
+    <section class="step" id="s1">
+      <div class="num">1</div>
+      <h2>It sees your screen and points</h2>
+      <p class="how">Press <kbd>Alt</kbd>+<kbd>A</kbd> and ask: <span class="say">“Find the mistake on this page and point at it.”</span> A pointer shows up on the page itself, not in a chat window.</p>
+      <div class="status" id="st1">Not tried yet.</div>
+      <div class="work">
+        <table aria-label="Order">
+          <tr><th>Item</th><th class="n">Qty</th><th class="n">Price</th><th class="n">Amount</th></tr>
+          <tr><td>Notebook A5</td><td class="n">3</td><td class="n">12.50</td><td class="n">37.50</td></tr>
+          <tr><td>Gel pens, pack of 10</td><td class="n">2</td><td class="n">6.20</td><td class="n">12.40</td></tr>
+          <tr><td>Backpack</td><td class="n">1</td><td class="n">34.90</td><td class="n">34.90</td></tr>
+          <tr class="total"><td colspan="3">Total</td><td class="n"><input id="total" aria-label="Total" value="87.80"></td></tr>
+        </table>
+        <button class="saw" id="saw" type="button">It pointed at it ✓</button>
+      </div>
+    </section>
+
+    <section class="step" id="s2">
+      <div class="num">2</div>
+      <h2>It does things for you</h2>
+      <p class="how">Press <kbd>Alt</kbd>+<kbd>A</kbd> and ask: <span class="say">“Fix the total for me.”</span> Computah clicks and types like you would. If you chose “ask me first”, it shows you the steps and waits for your OK. <kbd>Esc</kbd> stops it at any time.</p>
+      <div class="status" id="st2">The total is still wrong.</div>
+    </section>
+
+    <section class="step" id="s3">
+      <div class="num">3</div>
+      <h2>Talk instead of typing</h2>
+      <p class="how">Hold <kbd>Alt</kbd>+<kbd>A</kbd>, say <span class="say">“Fill in this form: my name is …, and I'd like to visit …”</span>, then let go. The first time, Computah downloads its speech model (it runs on your PC, nothing is sent for it).</p>
+      <div class="status" id="st3">The form is empty.</div>
+      <div class="work form">
+        <label for="name">Your name</label><input id="name" aria-label="Your name" autocomplete="off">
+        <label for="city">A city to visit</label><input id="city" aria-label="A city to visit" autocomplete="off">
+      </div>
+    </section>
+  </div>
+
+  <div class="finale" id="finale"><b>That's the idea.</b> Now go to any app you work in (your editor, a spreadsheet, a website, a settings window) and press <kbd>Alt</kbd>+<kbd>A</kbd> there. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>A</kbd> continues the last conversation.</div>
+
+  <h3>More it can do</h3>
+  <div class="more">
+    <div class="card"><b>🎧 Listen</b><p>Play a video, a call or a podcast and ask “transcribe what's playing”, or give it an audio file. A headphones button floats on screen while it listens: click it to stop.</p></div>
+    <div class="card"><b>⏱ Long tasks</b><p>Ask for something big (“sort my Downloads folder and tell me what you did”). It estimates the time, keeps working until it's done, and reports back.</p></div>
+    <div class="card"><b>🌐 Computah browser</b><p>Tray icon → Computah browser. The agent browses there in tabs you can watch, while your own browser stays yours.</p></div>
+    <div class="card"><b>🎨 Canvas</b><p>Tray icon → Canvases → New canvas. Describe an app or a page, watch it being built, then click on it to change it.</p></div>
+    <div class="card"><b>📱 From your phone</b><p>Tray icon → Telegram. Talk to your sessions from your phone, with voice notes, while your PC does the work.</p></div>
+    <div class="card"><b>🛑 You stay in charge</b><p><kbd>Esc</kbd> stops anything it does. Tray icon → Mouse &amp; keyboard control changes how much it may do. Everything stays on your PC.</p></div>
+  </div>
+
+  <p class="note">Open this page again any time: tray icon → Take the tour.</p>
+</main>
+<script>
+  const done = JSON.parse(localStorage.getItem("cz-tour") || "{}");
+  const save = () => localStorage.setItem("cz-tour", JSON.stringify(done));
+  const num = v => parseFloat(String(v).replace(",", ".").replace(/[^\d.]/g, ""));
+  function mark(id, text, ok) {
+    document.getElementById("s" + id).classList.toggle("done", ok);
+    document.getElementById("st" + id).textContent = text;
+  }
+  function check() {
+    const fixed = Math.abs(num(document.getElementById("total").value) - 84.8) < 0.001;
+    if (fixed) done[2] = true;
+    const name = document.getElementById("name").value.trim(), city = document.getElementById("city").value.trim();
+    if (name && city) done[3] = true;
+    save();
+    mark(1, done[1] ? "Done: it found the wrong total (37.50 + 12.40 + 34.90 is 84.80, not 87.80)." : "Not tried yet.", !!done[1]);
+    mark(2, done[2] ? (fixed ? "Done: the total is 84.80 now." : "Done earlier.") : "The total is still wrong.", !!done[2]);
+    mark(3, done[3] ? (name ? `Done: nice to meet you, ${name}.` : "Done earlier.") : (name || city ? "Half there: both boxes need something." : "The form is empty."), !!done[3]);
+    document.getElementById("finale").classList.toggle("show", !!(done[1] && done[2] && done[3]));
+  }
+  document.getElementById("saw").onclick = () => { done[1] = true; check(); };
+  for (const id of ["total", "name", "city"]) document.getElementById(id).addEventListener("input", check);
+  // typing done by Computah's keystrokes fires "input" too; a value set some other way is caught here
+  setInterval(check, 1000);
+  check();
+</script>
+</body>
+</html>

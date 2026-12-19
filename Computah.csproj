@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Windows x64 only: keeps native libraries (SQLite, Whisper) for other platforms out of the app (142 MB → ~21 MB). -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Computah</AssemblyName>
+    <Version>0.19.2</Version>
+    <RootNamespace>Assist</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>computah.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);WFDEV005;WFO0003;WFDEV006;SYSLIB0050;CA1416</NoWarn>
+    <DefaultItemExcludes>$(DefaultItemExcludes);app/**;dist/**;screenshots/**;tests/**;hook/**;installer/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Computah.Tests" />
+    <Compile Remove="tests/**" />
+    <Compile Remove="installer/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="computah.ico" LogicalName="computah.ico" />
+    <EmbeddedResource Include="canvas.ico" LogicalName="canvas.ico" />
+    <EmbeddedResource Include="browser.ico" LogicalName="browser.ico" />
+    <!-- the first-run tour's practice page (FirstLook.OpenPractice) -->
+    <EmbeddedResource Include="tour/practice.html" LogicalName="practice.html" />
+  </ItemGroup>
+
+  <!-- the canvas hook: compiled into a desktop app the canvas builds (never into Computah) -->
+  <ItemGroup>
+    <None Include="hook/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Sculta, the 3D engine of 3D imaginations: its own program beside Computah, with its license and source note
+       (tools/sculta/SOURCE.md; rebuild with tools/sculta/build-sculta.ps1) -->
+  <ItemGroup>
+    <None Include="tools/sculta/sculta.exe;tools/sculta/LICENSE;tools/sculta/SOURCE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- call mode's speech detector (Silero VAD v5, MIT: tools/voice/SOURCE.md) -->
+    <None Include="tools/voice/silero_vad.onnx;tools/voice/SILERO_LICENSE;tools/voice/smart-turn-v3.2-cpu.onnx;tools/voice/SMART_TURN_LICENSE;tools/voice/SOURCE.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <!-- call mode's voices (Kokoro-82M, Apache-2.0; KokoroSharp, MIT) -->
+    <None Include="tools/voice/kokoro/*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- ONNX Runtime's package copies its import libraries (.lib, ~22 MB) next to the DLLs: nothing loads them -->
+  <Target Name="DropNativeLibs" AfterTargets="Build;Publish">
+    <ItemGroup>
+      <_CzLibs Include="$(OutDir)*.lib;$(PublishDir)*.lib" />
+    </ItemGroup>
+    <Delete Files="@(_CzLibs)" />
+  </Target>
+
+  <!-- Bakes the project folder into the exe so the log lives here (dev builds only: a beta build for others, from
+       beta.ps1 with -p:Beta=true, leaves it out and logs to %LOCALAPPDATA%\Computah). -->
+  <ItemGroup Condition="'$(Beta)' != 'true'">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>ProjectDir</_Parameter1>
+      <_Parameter2>$(MSBuildProjectDirectory)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.10.0" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="Concentus" Version="2.2.2" />
+    <PackageReference Include="Concentus.Oggfile" Version="1.0.6" />
+    <!-- its build target would copy all of its 80 MB of voices: Computah ships the few it uses (tools/voice/kokoro) -->
+    <PackageReference Include="KokoroSharp" Version="0.8.5" ExcludeAssets="build;buildTransitive;contentFiles" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+    <PackageReference Include="NAudio.Wasapi" Version="3.3.0" />
+    <PackageReference Include="NAudio.WinMM" Version="3.3.0" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" />
+  </ItemGroup>
+
+</Project>

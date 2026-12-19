@@ -1,0 +1,49 @@
+COMPUTAH - private beta
+=======================
+
+Computah is a desktop assistant for Windows. Press a hotkey in any app: it sees your screen, you ask, and it
+answers in a small bubble next to the pointer. It can point at things, open files, and (if you allow it) use
+the mouse and keyboard for you.
+
+INSTALL
+1. Run Computah-Setup-<version>.exe. It installs for your Windows account only (no administrator rights) into
+   %LOCALAPPDATA%\Programs\Computah, adds Computah to the Start menu and starts it. If Windows SmartScreen says
+   "Windows protected your PC", click "More info" then "Run anyway" (the beta isn't signed yet).
+   A newer setup installs over the old one; your conversations and settings stay.
+   (Or, without installing: unzip Computah-beta-<version>.zip anywhere and double-click Computah.exe.)
+2. Computah lives in the tray (bottom right, near the clock). On the first start it asks your name, then which AI
+   to use:
+   - Claude (API): paste an Anthropic API key from https://console.anthropic.com
+   - DeepSeek: paste a DeepSeek API key from https://platform.deepseek.com (cheaper)
+   - Claude Code / Codex / Qwen Code: used if they are installed and signed in on this PC
+   Your key is saved encrypted for your Windows account in %LOCALAPPDATA%\Computah (other Windows users can't
+   read it) and only sent to that AI. Tray menu -> "Forget my API keys" removes it.
+3. Then it asks how much it may do with your mouse and keyboard, and offers a 2-minute tour: a practice page
+   opens in your browser, where you try pointing, fixing and talking. Tray menu -> "Take the tour" opens it again.
+
+USE
+- Alt+A ............ new conversation about what's on screen
+- Ctrl+Alt+A ....... continue the current conversation
+- Hold the hotkey .. talk instead of typing (the voice model downloads on first use)
+- Esc .............. stops anything the agent is doing with the mouse/keyboard
+- Right-click the tray icon for settings: mouse/keyboard control (off / ask / on), what it sees, voice,
+  Telegram remote control, start with Windows.
+
+SAFETY
+- Mouse/keyboard control starts as "off" or "ask". Leave UltraTrust off unless you know what you're doing:
+  with it the agent acts without asking.
+- Agent commands: in "auto" mode (the default) the agent runs ordinary commands itself, and asks before deleting
+  outside its folders, sending data, publishing, or changing Windows. Tray -> Agent commands -> "Ask before
+  anything that changes files" makes it ask more.
+- Everything (conversations, screenshots, settings) stays on your PC in %LOCALAPPDATA%\Computah.
+  Screenshots are deleted after 7 days.
+
+FEEDBACK
+This is a beta: things will break. Send what happened and, if you can, the file
+%LOCALAPPDATA%\Computah\assist.log (check it first: it may contain bits of your conversations).
+
+UNINSTALL
+Settings -> Apps -> Installed apps -> Computah -> Uninstall. It removes the app, its shortcut and "Start with
+Windows", and asks whether to delete your data too (%LOCALAPPDATA%\Computah: conversations, settings, saved keys).
+Without the installer (the zip): untick "Start with Windows" in the tray menu, click "Forget my API keys", Exit,
+then delete the folder and %LOCALAPPDATA%\Computah.

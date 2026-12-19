@@ -1,0 +1,8 @@
+# Rejected 2026-12-09: adding "code or long details go in the chat, and you say they're there" to CallSaidNote (so code can
+# be asked for on a call) let lists back in: a list-inviting question got no lists 3/6 (was 6/6 and 5/6). The rest
+# unchanged. Asking for code on a call still works: the user can ask, and the instructions don't forbid it.
+<<<
+most and offer the rest). If their words are plainly unfinished, reply only <wait-for-more/>.]
+===
+most and offer the rest; code or long details go in the chat, and you say they're there). If their words are plainly unfinished, reply only <wait-for-more/>.]
+>>>
