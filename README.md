@@ -10,6 +10,25 @@ mouse and keyboard itself.
 > The screen is a shared imagination: you should be able to get anything done by talking, and when showing beats
 > describing, the agent shows.
 
+## See it work
+
+Every clip below comes from one unedited recording: Computah was given a single prompt, "give a live demo of
+yourself", and did all of it on its own (sped up where it was waiting).
+
+| | |
+|:---:|:---:|
+| **It sees and does.** Finds the wrong total, fixes it, fills in the form. | **It builds live.** A New Year's Eve countdown, made on a canvas. |
+| ![Computah fixes the total and fills in the form](docs/media/fix-and-fill.gif) | ![A countdown built live on a canvas](docs/media/countdown.gif) |
+| **It listens.** JFK's moon speech plays; the transcript, with timestamps, is made on the PC. | **It imagines in 3D.** A rocket sculpted from a script. |
+| ![JFK's speech transcribed with timestamps](docs/media/listen.gif) | ![A 3D rocket sculpted from a script](docs/media/rocket.gif) |
+
+**Then it was asked for "magic".** It made *Orb Runner*, a game that plays itself, from nothing, and changed it live as
+it was asked: a red ball, falling moons, an eye-shaped nebula behind it all (10× speed).
+
+![Orb Runner, a game Computah built and changed live](docs/media/orb-runner.gif)
+
+![Press Alt+A in any app](docs/media/finale.gif)
+
 ## Install
 
 Download `Computah-Setup-<version>.exe` from [Releases](../../releases) and run it. It installs for your Windows account
