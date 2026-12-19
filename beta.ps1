@@ -1,4 +1,4 @@
-# Builds a beta of Computah to send to other people: dist\Computah-beta-<version>.zip
+﻿# Builds a beta of Computah to send to other people: dist\Computah-beta-<version>.zip
 # Self-contained (no .NET install needed), Windows x64. It doesn't stop or touch the copy running from .\app.
 # Nothing personal goes in: settings, sessions, keys and logs live in each user's %LOCALAPPDATA%\Computah, and
 # -p:Beta=true leaves this project's folder path out of the exe.
@@ -26,6 +26,20 @@ function Personal([string]$user, [string]$author) {
     return "$lb$([regex]::Escape($user))$la"
 }
 
+# true when a file has one of the patterns: as bytes (Latin-1: UTF-8 and ASCII text), and as UTF-16 (how .NET keeps
+# string literals in DLLs and EXEs) read from an even and from an odd byte, since a string can start at either
+# (Select-String -Encoding Unicode reads from the first byte only and misses half of them)
+function HasPersonal([string]$path, [string[]]$patterns) {
+    $b = [IO.File]::ReadAllBytes($path)
+    $texts = @([Text.Encoding]::GetEncoding(28591).GetString($b))
+    if ($path -match '\.(dll|exe|pdb)$' -and $b.Length -gt 1) {
+        $texts += [Text.Encoding]::Unicode.GetString($b)
+        $texts += [Text.Encoding]::Unicode.GetString($b, 1, $b.Length - 1)
+    }
+    foreach ($t in $texts) { foreach ($p in $patterns) { if ([regex]::IsMatch($t, $p, 'IgnoreCase')) { return $true } } }
+    return $false
+}
+
 $version = ([xml](Get-Content "$PSScriptRoot\Computah.csproj")).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 $out = Join-Path $PSScriptRoot "dist\Computah"
 $zip = Join-Path $PSScriptRoot "dist\Computah-beta-$version.zip"
@@ -45,10 +59,8 @@ Copy-Item "$PSScriptRoot\docs\BETA.txt" "$out\READ ME FIRST.txt"
 $author = [regex]::Match((Get-Content "$PSScriptRoot\src\App.cs" -Raw), 'const string Author = "([^"]*)"').Groups[1].Value
 $personal = @([regex]::Escape($PSScriptRoot), (Personal $env:USERNAME $author))
 $files = Get-ChildItem $out -Recurse -File
-$leaks = @($files | Select-String -List -Pattern $personal -ErrorAction SilentlyContinue)
-$leaks += @($files | Where-Object { $_.Extension -in '.dll', '.exe', '.pdb' } |
-            Select-String -Encoding Unicode -List -Pattern $personal -ErrorAction SilentlyContinue)
-if ($leaks.Count -gt 0) { $leaks | ForEach-Object { Write-Warning "personal text in $($_.Path)" }; throw "Not packaged: personal data found" }
+$leaks = @($files | Where-Object { HasPersonal $_.FullName $personal })
+if ($leaks.Count -gt 0) { $leaks | ForEach-Object { Write-Warning "personal text in $($_.FullName)" }; throw "Not packaged: personal data found" }
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path $out -DestinationPath $zip -CompressionLevel Optimal
@@ -60,9 +72,7 @@ Write-Host "Beta ready: $zip ($mb MB)"
 $setup = Join-Path $PSScriptRoot "dist\Computah-Setup-$version.exe"
 $work = Join-Path $PSScriptRoot 'obj\setup\uninstall.exe'
 foreach ($f in @($setup, $work)) {
-    foreach ($enc in 'UTF8', 'Unicode') {
-        if (Select-String -Path $f -Encoding $enc -List -Pattern $personal -ErrorAction SilentlyContinue) {
-            Remove-Item $setup -Force; throw "Not packaged: personal data found in $f"
-        }
+    if (HasPersonal $f $personal) {
+        Remove-Item $setup -Force; throw "Not packaged: personal data found in $f"
     }
 }
