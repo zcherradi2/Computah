@@ -12,6 +12,8 @@ mouse and keyboard itself.
 
 ## See it work
 
+▶ **[Watch the full 17-minute demo](https://youtu.be/sOeO_ZwVpJg)**, unedited, on YouTube.
+
 Every clip below comes from one unedited recording: Computah was given a single prompt, "give a live demo of
 yourself", and did all of it on its own (sped up where it was waiting).
 
