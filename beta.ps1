@@ -16,6 +16,16 @@ if (-not $hasSdk10) {
     } else { throw "Building needs the .NET 10 SDK: https://dotnet.microsoft.com/download/dotnet/10.0" }
 }
 
+# a regex for the user name anywhere, except inside the author's credit
+function Personal([string]$user, [string]$author) {
+    $i = if ($author) { $author.IndexOf($user, [StringComparison]::OrdinalIgnoreCase) } else { -1 }
+    if ($i -lt 0) { return [regex]::Escape($user) }
+    $before = $author.Substring(0, $i); $after = $author.Substring($i + $user.Length)
+    $lb = if ($before) { "(?<!$([regex]::Escape($before)))" } else { '' }
+    $la = if ($after) { "(?!$([regex]::Escape($after)))" } else { '' }
+    return "$lb$([regex]::Escape($user))$la"
+}
+
 $version = ([xml](Get-Content "$PSScriptRoot\Computah.csproj")).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 $out = Join-Path $PSScriptRoot "dist\Computah"
 $zip = Join-Path $PSScriptRoot "dist\Computah-beta-$version.zip"
@@ -31,10 +41,13 @@ Copy-Item "$PSScriptRoot\docs\BETA.txt" "$out\READ ME FIRST.txt"
 
 # check: no personal path, name or token in the files
 # twice: as plain text, and as UTF-16 (how .NET keeps string literals inside DLLs and EXEs)
+# (the author's credit, App.Author, is allowed even when it contains the user name)
+$author = [regex]::Match((Get-Content "$PSScriptRoot\src\App.cs" -Raw), 'const string Author = "([^"]*)"').Groups[1].Value
+$personal = @([regex]::Escape($PSScriptRoot), (Personal $env:USERNAME $author))
 $files = Get-ChildItem $out -Recurse -File
-$leaks = @($files | Select-String -SimpleMatch -List -Pattern $PSScriptRoot, $env:USERNAME -ErrorAction SilentlyContinue)
+$leaks = @($files | Select-String -List -Pattern $personal -ErrorAction SilentlyContinue)
 $leaks += @($files | Where-Object { $_.Extension -in '.dll', '.exe', '.pdb' } |
-            Select-String -Encoding Unicode -SimpleMatch -List -Pattern $PSScriptRoot, $env:USERNAME -ErrorAction SilentlyContinue)
+            Select-String -Encoding Unicode -List -Pattern $personal -ErrorAction SilentlyContinue)
 if ($leaks.Count -gt 0) { $leaks | ForEach-Object { Write-Warning "personal text in $($_.Path)" }; throw "Not packaged: personal data found" }
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
@@ -48,7 +61,7 @@ $setup = Join-Path $PSScriptRoot "dist\Computah-Setup-$version.exe"
 $work = Join-Path $PSScriptRoot 'obj\setup\uninstall.exe'
 foreach ($f in @($setup, $work)) {
     foreach ($enc in 'UTF8', 'Unicode') {
-        if (Select-String -Path $f -Encoding $enc -SimpleMatch -List -Pattern $PSScriptRoot, $env:USERNAME -ErrorAction SilentlyContinue) {
+        if (Select-String -Path $f -Encoding $enc -List -Pattern $personal -ErrorAction SilentlyContinue) {
             Remove-Item $setup -Force; throw "Not packaged: personal data found in $f"
         }
     }

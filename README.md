@@ -59,8 +59,13 @@ dotnet test tests\Computah.Tests -c Release # about 2,500 tests, off-screen, no 
 C# and WPF on .NET 10. [`develop.md`](develop.md) is the engineering log: how it fits together, the decisions behind
 it, what's verified, and what's open. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how to help.
 
+## Author
+
+Created by **Zakariae Cherradi** ([@zcherradi2](https://github.com/zcherradi2)). Contributions are welcome:
+see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## License
 
-[Apache License 2.0](LICENSE). Third-party components keep their own licenses, listed in [`NOTICE`](NOTICE).
+[Apache License 2.0](LICENSE), copyright 2026 Zakariae Cherradi and the Computah contributors. Third-party components keep their own licenses, listed in [`NOTICE`](NOTICE).
 **Sculta** (`tools/sculta`, the 3D engine) is a separate GPL-3.0 program that Computah starts; it isn't part of
 Computah's code.

@@ -46,6 +46,7 @@ sealed class AssistHost : IDisposable
 {
     const int HotkeyContinue = 1; // Ctrl+Alt+A: add to the target session
     const int HotkeyNew = 2;      // Alt+A: start a new session
+    public const string Author = "Zakariae Cherradi";
     const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run", RunName = "Computah";
 
     readonly Application app;
@@ -354,6 +355,8 @@ sealed class AssistHost : IDisposable
         startup.CheckedChanged += (_, _) => SetStartup(startup.Checked);
         menu.Items.Add(startup);
         menu.Items.Add(new WF.ToolStripSeparator());
+        // credit (also in NOTICE, which the Apache license makes every copy keep)
+        menu.Items.Add(new WF.ToolStripMenuItem($"Computah {typeof(AssistHost).Assembly.GetName().Version?.ToString(3)} · by {Author}") { Enabled = false });
         menu.Items.Add("Exit", null, (_, _) => app.Shutdown());
         tray.ContextMenuStrip = menu;
         tray.MouseClick += (_, e) => { if (e.Button == WF.MouseButtons.Left) TogglePanel(); };
